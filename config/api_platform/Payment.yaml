@@ -1,0 +1,81 @@
+resources:
+    App\Entity\Payment:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les paiements"
+                    description: "Récupérer la liste de tous les paiements"
+                normalization_context:
+                    groups: ["paymentRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["paymentWrite"]
+            checkout:
+                method: "POST"
+                path: /stripe/checkout
+                controller: App\Controller\CheckoutAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                openapi_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            checkout2:
+                method: "POST"
+                path: /create-checkout-session
+                controller: App\Controller\Checkout2Action
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                openapi_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            checkoutSuccess:
+                method: "GET"
+                path: /stripe/checkout-success
+                controller: App\Controller\CheckoutSuccessAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                openapi_context:
+                    summary: "Checkout success"
+                    tags: ["Stripe"]
+            checkoutCancel:
+                method: "GET"
+                path: /stripe/checkout-cancel
+                controller: App\Controller\CheckoutCancelAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                openapi_context:
+                    summary: "Checkout cancel"
+                    tags: ["Stripe"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un paiement"
+                    description: "Obtenir les détails d'un paiement par son ID"
+                normalization_context:
+                    groups: ["paymentRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un paiement"
+                    description: "Met à jour toutes les informations d'un paiement"
+                validation_groups: ["paymentUpdate"]
+                denormalization_context:
+                    groups: ["paymentWrite", "paymentUpdate"]
+                normalization_context:
+                    groups: ["paymentRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un paiement"
+                    description: "Supprimer un paiement par son ID"

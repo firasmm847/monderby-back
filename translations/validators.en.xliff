@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="fr" target-language="en">
+    <body>
+
+      <trans-unit id="message.question.post.logic_error" resname="message.question.post.logic_error">
+          <source>message.question.post.logic_error</source>
+          <target>If the Type attribute is Question, the recipient must be populated, the parent must be null, the Question attribute must be null</target>
+      </trans-unit>
+
+      <trans-unit id="message.answer.post.logic_error">
+          <source>message.answer.post.logic_error</source>
+          <target>If the Type attribute is ANSWER, the recipient must be null, the parent must be null, the Question attribute must be populated, and must have the type Question</target>
+      </trans-unit>
+
+      <trans-unit id="message.comment.post.logic_error">
+          <source>message.comment.post.logic_error</source>
+          <target>If the Type attribute is COMMENT, the recipient must be null, the Parent Message must be populated, and must be QUERY, the Question attribute must be null</target>
+      </trans-unit>
+
+      <trans-unit id="message.commentresponse.post.logic_error">
+          <source>message.commentresponse.post.logic_error</source>
+          <target>If the Type attribute is COMMENTRESPONSE, the recipient must be null, the Parent Message must be a comment, and must be QUERY, the Question attribute must be null</target>
+      </trans-unit>
+
+
+
+      <trans-unit id="tag.post.exist">
+          <source>tag.post.exist</source>
+          <target>This tag already exists in this project</target>
+      </trans-unit>
+
+
+
+      <trans-unit id="userProject.post.logic_user_or_email">
+          <source>userProject.post.logic_user_or_email</source>
+          <target>If the User attribute is Null, the email must be filled in and vice versa</target>
+      </trans-unit>
+
+      <trans-unit id="userProject.post.already_exist">
+          <source>userProject.post.already_exist</source>
+          <target>This user is already assigned to this project</target>
+      </trans-unit>
+
+      <trans-unit id="userProject.post.logic_email_or_user">
+          <source>userProject.post.logic_email_or_user</source>
+          <target>If the User attribute is populated, the email must be null and vice versa</target>
+      </trans-unit>
+
+
+
+       <trans-unit id="user.post.already_registered">
+          <source>user.post.already_registered</source>
+          <target>You are already registered with this address</target>
+       </trans-unit>
+
+       <trans-unit id="user.put.oldpassword_change_email">
+          <source>user.put.oldpassword_change_email</source>
+          <target>Your password must be filled to change your email address</target>
+       </trans-unit>
+
+       <trans-unit id="user.put.oldpassword_change_password">
+          <source>user.put.oldpassword_change_password</source>
+          <target>Your current password must be filled to set a new password</target>
+       </trans-unit>
+
+
+
+       <trans-unit id="recall.post.already_sent">
+           <source>recall.post.already_sent</source>
+           <target>You have already sent a reminder to this person today</target>
+       </trans-unit>
+
+       <trans-unit id="recall.post.logic_recall_post">
+           <source>recall.post.logic_recall_post</source>
+           <target>Reminder can only be attached to a question that has not yet been answered</target>
+       </trans-unit>
+
+
+
+       <trans-unit id="filegeneric.post.logic_contentUrl_empty">
+           <source>filegeneric.post.logic_contentUrl_empty</source>
+           <target>If the type is different from File, contentUrl must be filled</target>
+       </trans-unit>
+
+
+
+       <trans-unit id="copy.post.exist">
+           <source>copy.post.exist</source>
+           <target>This user is already in copy of this message</target>
+       </trans-unit>
+
+
+       <trans-unit id="configuration.post.exist">
+           <source>configuration.post.exist</source>
+           <target>You already added this key</target>
+       </trans-unit>
+
+
+       <trans-unit id="company.post.exist">
+          <source>company.post.exist</source>
+          <target>User have already company</target>
+       </trans-unit>
+
+
+
+       <trans-unit id="user.login.account_not_enabled">
+           <source>user.login.account_not_enabled</source>
+           <target>The user is not activated yet. to enable it you have to click in the confirmation email</target>
+       </trans-unit>
+
+       <trans-unit id="user.login.old_password_and_new_same">
+           <source>user.login.old_password_and_new_same</source>
+           <target>The old password and the new one are same</target>
+       </trans-unit>
+
+       <trans-unit id="user.login.old_password_not_valid">
+           <source>user.login.old_password_not_valid</source>
+           <target>The old password is not valid</target>
+       </trans-unit>
+
+       <trans-unit id="user.email.user_email_not_found">
+          <source>user.email.user_email_not_found</source>
+          <target>There is no user attached with the given email address</target>
+       </trans-unit>
+
+       <trans-unit id="user.resetpwd.already_requested_pwd">
+         <source>user.resetpwd.already_requested_pwd</source>
+         <target>You already requested to receive confirmation email. Try later</target>
+       </trans-unit>
+
+       <trans-unit id="user.activation.already_activated">
+         <source>user.activation.already_activated</source>
+         <target>The user is already activated</target>
+       </trans-unit>
+
+       <trans-unit id="user.confirmation.user_token_not_found">
+         <source>user.confirmation.user_token_not_found</source>
+         <target>The user with the token given is not found</target>
+       </trans-unit>
+
+
+       <trans-unit id="user.confirmation.user_already_activated">
+         <source>user.confirmation.user_already_activated</source>
+         <target>The token exists but the user is already activated.</target>
+       </trans-unit>
+
+       <trans-unit id="user.resetpwd.token_expired">
+         <source>user.resetpwd.token_expired</source>
+         <target>The token exists but it has expired. You have to reset again your password</target>
+       </trans-unit>
+
+       <trans-unit id="user.resetpwd.already_requested">
+          <source>user.resetpwd.already_requested</source>
+          <target>You already requested to reset your password. Try later</target>
+       </trans-unit>
+
+    </body>
+  </file>
+</xliff>

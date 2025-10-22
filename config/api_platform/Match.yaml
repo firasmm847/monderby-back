@@ -1,0 +1,48 @@
+resources:
+    App\Entity\Match:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les matchs"
+                    description: "Récupérer la liste de tous les matchs"
+                normalization_context:
+                    groups: ["matchRead", "teamBasic", "leagueBasic"]
+                    max_depth: 2
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["matchWrite"]
+            allmatchs:
+                method: "GET"
+                path: /allmatchs
+                controller: App\Controller\AllMatchsController
+                #normalization_context:
+                #    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                openapi_context:
+                    summary: "Get All matches for current day"
+                    description: "Get All matches for current day description"
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un match"
+                    description: "Obtenir les détails d'un match par son ID"
+                normalization_context:
+                    groups: ["matchRead", "teamBasic", "leagueBasic"]
+                    max_depth: 2
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un match"
+                    description: "Met à jour toutes les informations d'un match"
+                validation_groups: ["matchUpdate"]
+                denormalization_context:
+                    groups: ["matchWrite", "matchUpdate"]
+                normalization_context:
+                    groups: ["matchRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un match"
+                    description: "Supprimer un match par son ID"

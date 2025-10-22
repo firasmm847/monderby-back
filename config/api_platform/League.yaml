@@ -1,0 +1,37 @@
+resources:
+    App\Entity\League:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les leagues"
+                    description: "Récupérer la liste de tous les leagues"
+                normalization_context:
+                    groups: ["leagueRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["leagueWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir une league"
+                    description: "Obtenir les détails d'une league par son ID"
+                normalization_context:
+                    groups: ["leagueRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer une league"
+                    description: "Met à jour toutes les informations d'une league"
+                validation_groups: ["leagueUpdate"]
+                denormalization_context:
+                    groups: ["leagueWrite", "leagueUpdate"]
+                normalization_context:
+                    groups: ["leagueRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer une league"
+                    description: "Supprimer une league par son ID"

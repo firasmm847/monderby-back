@@ -1,0 +1,188 @@
+resources:
+    App\Entity\User:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les utilisateurs"
+                    description: "Récupérer la liste de tous les utilisateurs"
+                normalization_context:
+                    groups: ["userRead"]
+
+            post:
+                method: POST
+                path: /pub/register
+                openapi_context:
+                    summary: "Créer un utilisateur"
+                    description: "Opération pour créer un utilisateur"
+                    requestBody:
+                        content:
+                            application/json:
+                                example:
+                                    name: "John Doe"
+                                    email: "john@example.com"
+                                    password: "Pass123!"
+                normalization_context:
+                    groups: ["userRead"]
+                denormalization_context:
+                    groups: ["userWrite"]
+
+            login:
+                method: "POST"
+                access_control: "is_anonymous()"
+                path: /pub/login
+                openapi_context:
+                    summary: "Connexion utilisateur"
+                    tags: ["Connexion"]
+                    requestBody:
+                        required: true
+                        content:
+                            application/json:
+                                schema:
+                                    type: object
+                                    required:
+                                        - email
+                                        - password
+                                    properties:
+                                        email:
+                                            type: string
+                                            example: "user@example.com"
+                                        plainPassword:
+                                            type: string
+                                            example: "motdepasse"
+
+                        tags: ["Connexion"]
+                        responses:
+                            200:
+                                description: 'give JWT token'
+                                schema:
+                                    $ref: '#/definitions/Token'
+
+            register:
+                access_control: "is_anonymous()"
+                method: "POST"
+                path: /pub/register
+                validation_groups: ["userWrite"]
+                denormalization_context:
+                    groups: ["userWrite"]
+                openapi_context:
+                    summary: "Register to the application"
+                    tags: ["Connexion"]
+            ranking:
+                method: "GET"
+                path: /ranking
+                controller: App\Controller\RankingController
+                #normalization_context:
+                #    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                openapi_context:
+                    summary: "Get ranking of all players"
+                    description: "Get ranking of all player"
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un utilisateur"
+                    description: "Obtenir les détails d'un utilisateur par son ID"
+                normalization_context:
+                    groups: ["userRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un utilisateur"
+                    description: "Met à jour toutes les informations d'un utilisateur"
+                validation_groups: ["userUpdate"]
+                denormalization_context:
+                    groups: ["userWrite", "userUpdate"]
+                normalization_context:
+                    groups: ["userRead"]
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un utilisateur"
+                    description: "Supprimer un utilisateur par son ID"
+            updatepicture:
+                method: 'POST'
+                path: /users/{id}/profil
+                controller: App\Controller\LinkFileToUserAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                openapi_context:
+                    summary: "Update user profil picture"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+
+    App\Dto\User\UserConfirmation:
+        collectionOperations:
+            post:
+                method: POST
+                path: /pub/user-confirmation
+                openapi_context:
+                    summary: "Confirms user account creation"
+                    tags: ["Connexion"]
+                    responses:
+                        204:
+                            description: "Successful confirmation of a user's account creation"
+        itemOperations: {}
+
+    App\Dto\User\ForgotPasswordRequest:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/forgot-password-request
+                access_control: "is_anonymous()"
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Initiates password reset procedure"
+                    responses:
+                        204:
+                            description: "Password reset request successfully initiated"
+
+    App\Dto\User\RenewUserConfirmation:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/renew-user-confirmation
+                access_control: "is_anonymous()"
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Send again the confirmation user email"
+                    responses:
+                        204:
+                            description: "Email confirmation request successfully initiated"
+
+    App\Dto\User\ResetPasswordConfirmation:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/reset-password-confirmation
+                access_control: "is_anonymous()"
+                openapi_context:
+                    tags: ["Connexion"]
+                    summary: "Enter your new password"
+                    responses:
+                        204:
+                            description: "Password change request successfully initiated"

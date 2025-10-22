@@ -1,0 +1,46 @@
+# config/api_platform/notification.yaml
+resources:
+    App\Entity\Notification:
+        collectionOperations:
+            get:
+                method: 'GET'
+                path: /notifications
+                controller: App\Controller\GetNotificationsAction
+                openapi_context:
+                    summary: "Récupérer mes notifications"
+                    parameters:
+                        - { name: 'unreadOnly', type: 'boolean', in: 'query', required: false, description: 'Seulement les non lues' }
+                normalization_context:
+                    groups: ["notificationRead", "userBasic", "betRead"]
+            
+            markAllAsRead:
+                method: 'POST'
+                path: /notifications/mark-all-read
+                controller: App\Controller\MarkAllNotificationsReadAction
+                openapi_context:
+                    summary: "Marquer toutes les notifications comme lues"
+            
+            countUnread:
+                method: 'GET'
+                path: /notifications/count-unread
+                controller: App\Controller\CountUnreadNotificationsAction
+                openapi_context:
+                    summary: "Compter les notifications non lues"
+                    
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir une notification"
+                normalization_context:
+                    groups: ["notificationRead", "userBasic"]
+            
+            markAsRead:
+                method: 'PATCH'
+                path: '/notifications/{id}/mark-read'
+                controller: App\Controller\MarkNotificationReadAction
+                openapi_context:
+                    summary: "Marquer une notification comme lue"
+            
+            delete:
+                openapi_context:
+                    summary: "Supprimer une notification"

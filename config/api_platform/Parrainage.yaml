@@ -1,0 +1,37 @@
+resources:
+    App\Entity\Parrainage:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les parrainages"
+                    description: "Récupérer la liste de tous les parrainages"
+                normalization_context:
+                    groups: ["parrainageRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["parrainageWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un parrainage"
+                    description: "Obtenir les détails d'un parrainage par son ID"
+                normalization_context:
+                    groups: ["parrainageRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un parrainage"
+                    description: "Met à jour toutes les informations d'un parrainage"
+                validation_groups: ["parrainageUpdate"]
+                denormalization_context:
+                    groups: ["parrainageWrite", "parrainageUpdate"]
+                normalization_context:
+                    groups: ["parrainageRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un parrainage"
+                    description: "Supprimer un parrainage par son ID"

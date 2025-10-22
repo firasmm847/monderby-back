@@ -1,0 +1,31 @@
+# config/api_platform/bet_participant.yaml
+resources:
+    App\Entity\BetParticipant:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les participants"
+                normalization_context:
+                    groups: ["participantRead", "userBasic", "betRead"]
+            post:
+                openapi_context:
+                    summary: "Ajouter un participant"
+                denormalization_context:
+                    groups: ["participantWrite"]
+                normalization_context:
+                    groups: ["participantRead"]
+            
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un participant"
+                normalization_context:
+                    groups: ["participantRead", "userBasic"]
+            put:
+                openapi_context:
+                    summary: "Modifier un participant"
+                denormalization_context:
+                    groups: ["participantWrite"]
+            delete:
+                openapi_context:
+                    summary: "Supprimer un participant"

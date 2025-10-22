@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="fr" target-language="en">
+    <body>
+    	
+      <trans-unit id="email.titleregistration" resname="email.registration.title">
+        <source xml:lang="fr">Confirmation de votre compte !</source>
+        <target xml:lang="en">Congratulations !</target>
+      </trans-unit>
+
+      <trans-unit id="email.bodyregistration" resname="email.registration.body">
+        <source xml:lang="fr"><![CDATA[Bonjour %{username},<br /><br /> Nous sommes ravis de vous accueillir dans la communauté FaceAndYou. Nous vous confirmons la création de votre compte sur le site.<br /><br />Vous pouvez confirmer votre compte en cliquant sur le lien suivant : <a href="%{confirmation}">Confirmer</a><br /><br />L’équipe d’FaceAndYou]]></source>
+        <target xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> Nous sommes ravis de vous accueillir dans la communauté FaceAndYou. Nous vous confirmons la création de votre compte sur le site.<br /><br />Vous pouvez confirmer votre compte en cliquant sur le lien suivant : <a href="%{confirmation}">Confirmer</a><br /><br />FaceAndYou Team]]></target>
+      </trans-unit>
+
+
+      <trans-unit id="email.titleresetpwd" resname="email.resetpwd.title">
+        <source xml:lang="fr">Réinitilisation de mot de passe !</source>
+        <target xml:lang="en">Reset Password!</target>
+      </trans-unit>
+
+
+      <trans-unit id="email.bodyresetpwd" resname="email.resetpwd.body">
+        <source xml:lang="fr"><![CDATA[Bonjour %{username},<br /><br /> Pour réinitialiser votre mot de passe, merci de cliquer sur ce lien : <a href="%{confirmation}">Réinitialisation de mot de passe</a><br /><br />L’équipe d’FaceAndYou]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /><br /> To reset your password – please visit : <a href="%{confirmation}">Reset Password</a><br /><br />FaceAndYou Team]]></target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

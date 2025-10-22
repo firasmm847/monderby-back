@@ -1,0 +1,36 @@
+resources:
+    App\Entity\Pack:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les packs"
+                    description: "Récupérer la liste de tous les packs"
+                normalization_context:
+                    groups: ["packRead"]
+            post:
+                denormalization_context:
+                    groups: ["packWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un pack"
+                    description: "Obtenir les détails d'un pack par son ID"
+                normalization_context:
+                    groups: ["packRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un pack"
+                    description: "Met à jour toutes les informations d'un pack"
+                validation_groups: ["packUpdate"]
+                denormalization_context:
+                    groups: ["packWrite", "packUpdate"]
+                normalization_context:
+                    groups: ["packRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un pack"
+                    description: "Supprimer un pack par son ID"

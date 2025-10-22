@@ -1,0 +1,12 @@
+{% extends 'emails/emails.html.twig' %}
+{% trans_default_domain 'email' %}
+
+{% block subtitle %}{{ 'email.registration.title'|trans }}{% endblock %}
+
+{% set intro = 'email.registration.intro'|trans %}
+{% set buttontexte = 'email.registration.buttontexte'|trans %}
+{% set buttonurl = urlconfirmation %}
+
+{% block content %}
+    {{ 'email.registration.body'|trans({'%{username}': user.givenName, '%{activation_link}': urlconfirmation})|raw }}
+{% endblock %}

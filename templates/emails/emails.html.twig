@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{{ block('subtitle') }}{% endblock %}</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f6f6f6; padding: 20px;">
+    <div style="max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px;">
+        <h2 style="color: #333;">{% block subtitle %}{% endblock %}</h2>
+
+        {% if intro is defined %}
+            <p>{{ intro }}</p>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+        {% if buttontexte is defined and buttonurl is defined %}
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="{{ buttonurl }}"
+                   style="background-color: #007bff; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px;">
+                   {{ buttontexte }}
+                </a>
+            </div>
+        {% endif %}
+
+        <p style="font-size: 0.9em; color: #777;">Si vous n'êtes pas à l'origine de cette inscription, ignorez ce mail.</p>
+    </div>
+</body>
+</html>

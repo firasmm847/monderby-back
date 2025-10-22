@@ -1,0 +1,95 @@
+resources:
+    App\Entity\Bet:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les paris"
+                    description: "Récupérer la liste de tous les paris"
+                normalization_context:
+                    groups: ["betRead", "matchBasic", "teamBasic", "userBasic", "leagueBasic", "participantRead"]
+            post:
+                normalization_context:
+                    groups: ["betRead", "matchBasic", "teamBasic", "userBasic", "leagueBasic"]
+                denormalization_context:
+                    groups: ["betWrite"]
+            postbet:
+                method: 'POST'
+                path: /bets/create
+                controller: App\Controller\CreateBetAction
+                openapi_context:
+                    summary: "Créer un pari et inviter des participants"
+                    requestBody:
+                        content:
+                            application/json:
+                                schema:
+                                    type: object
+                                    properties:
+                                        type: { type: string, enum: [match, custom] }
+                                        matchId: { type: string }
+                                        objective: { type: string }
+                                        maxAmount: { type: integer }
+                                        deadline: { type: string, format: date-time }
+                                        tokenAmount: { type: integer }
+                                        invitedUsers: { type: array, items: { type: string } }
+            myBets:
+                method: 'GET'
+                path: /bets/my-bets
+                controller: App\Controller\GetMyBetsAction
+                normalization_context:
+                    groups: ["betRead", "participantRead", "userBasic"]
+                openapi_context:
+                    summary: "Mes paris"
+                    description: "Récupérer tous les paris où je suis créateur ou participant"
+            
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un pari"
+                normalization_context:
+                    groups: ["betRead", "matchBasic", "teamBasic", "userBasic", "leagueBasic", "participantRead"]
+            put:
+                openapi_context:
+                    summary: "Modifier un pari"
+                denormalization_context:
+                    groups: ["betWrite", "betUpdate"]
+            acceptBet:
+                method: 'POST'
+                path: '/bets/{id}/accept'
+                controller: App\Controller\AcceptBetAction
+                openapi_context:
+                    summary: "Accepter un pari et payer les frais"
+                    parameters:
+                        - { name: 'choice', type: 'string', in: 'query', required: false }
+            refuseBet:
+                method: 'POST'
+                path: '/bets/{id}/refuse'
+                controller: App\Controller\RefuseBetAction
+                openapi_context:
+                    summary: "Refuser un pari"
+            validateWinner:
+                method: 'POST'
+                path: '/bets/{id}/validate-winner'
+                controller: App\Controller\ValidateWinnerAction
+                openapi_context:
+                    summary: "Valider le gagnant (créateur uniquement)"
+                    parameters:
+                        - { name: 'winnerId', type: 'string', in: 'query', required: true }
+            delete:
+                openapi_context:
+                    summary: "Supprimer un pari"
+
+    App\Dto\Bet\BetStatsOutput:
+        collectionOperations:
+            get:
+                path: /services/stats
+                method: GET
+                controller: App\Controller\ApiTestController
+                read: false
+                write: false
+                normalization_context:
+                    groups: ['betStats:read']
+                swagger_context:
+                    tags: ['betStats']
+                    summary: "Statistiques des paris"
+                    description: "Retourne les statistiques globales des paris"
+        itemOperations: {}

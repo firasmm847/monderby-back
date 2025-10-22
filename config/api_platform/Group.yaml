@@ -1,0 +1,37 @@
+resources:
+    App\Entity\Group:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les groupes"
+                    description: "Récupérer la liste de tous les groupes"
+                normalization_context:
+                    groups: ["groupRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["groupWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir un groupe"
+                    description: "Obtenir les détails d'un groupe par son ID"
+                normalization_context:
+                    groups: ["groupRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer un groupe"
+                    description: "Met à jour toutes les informations d'un groupe"
+                validation_groups: ["groupUpdate"]
+                denormalization_context:
+                    groups: ["groupWrite", "groupUpdate"]
+                normalization_context:
+                    groups: ["groupRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer un groupe"
+                    description: "Supprimer un groupe par son ID"

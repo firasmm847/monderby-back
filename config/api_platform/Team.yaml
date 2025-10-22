@@ -1,0 +1,37 @@
+resources:
+    App\Entity\Team:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les équipes"
+                    description: "Récupérer la liste de tous les équipes"
+                normalization_context:
+                    groups: ["teamRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["teamWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir une équipe"
+                    description: "Obtenir les détails d'une équipe par son ID"
+                normalization_context:
+                    groups: ["teamRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer une équipe"
+                    description: "Met à jour toutes les informations d'une équipe"
+                validation_groups: ["teamUpdate"]
+                denormalization_context:
+                    groups: ["teamWrite", "teamUpdate"]
+                normalization_context:
+                    groups: ["teamRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer une équipe"
+                    description: "Supprimer une équipe par son ID"

@@ -1,0 +1,12 @@
+resources:
+    App\Entity\BetParticipant:
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["participantRead", "userBasic", "betRead"]
+        itemOperations:
+            get:
+                normalization_context:
+                    groups: ["participantRead", "userBasic", "betRead"]
+            delete:
+                security: "is_granted('ROLE_USER')"

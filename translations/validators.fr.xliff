@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+     <file original="global" datatype="plaintext" source-language="fr" target-language="fr">
+        <body>
+            <trans-unit id="message.question.post.logic_error">
+                <source>message.question.post.logic_error</source>
+                <target>Si l'attribut Type est Question, le recipient doit être renseigné, le parent doit être Null, l'attribut Question doit être null</target>
+            </trans-unit>
+
+            <trans-unit id="message.answer.post.logic_error">
+                <source>message.answer.post.logic_error</source>
+                <target>Si l'attribut Type est ANSWER, le recipient doit être null, le parent doit être null, l'attribut Question doit être renseigné et doit avoir pour type Question</target>
+            </trans-unit>
+
+            <trans-unit id="message.comment.post.logic_error">
+                <source>message.comment.post.logic_error</source>
+                <target>Si l'attribut Type est COMMENT, le recipient doit être null, le Message Parent doit être renseigné et doit avoir pour type QUESTION, l'attribut Question doit être null</target>
+            </trans-unit>
+
+            <trans-unit id="message.commentresponse.post.logic_error">
+                <source>message.commentresponse.post.logic_error</source>
+                <target>Si l'attribut Type est COMMENTRESPONSE, le recipient doit être null, le Message Parent doit être renseigné et doit avoir pour type COMMENT, l'attribut Question doit être null</target>
+            </trans-unit>
+
+
+
+            <trans-unit id="tag.post.exist">
+                <source>tag.post.exist</source>
+                <target>Ce sujet existe déjà dans cet espace</target>
+            </trans-unit>
+
+
+
+
+            <trans-unit id="userProject.post.logic_user_or_email">
+                <source>userProject.post.logic_user_or_email</source>
+                <target>Si l'attribut User est Null, l'email doit être renseigné et vice versa</target>
+            </trans-unit>
+
+            <trans-unit id="userProject.post.already_exist">
+                <source>userProject.post.already_exist</source>
+                <target>Cet utilisateur est déjà affecté a cet espace</target>
+            </trans-unit>
+
+            <trans-unit id="userProject.post.logic_email_or_user">
+                <source>userProject.post.logic_email_or_user</source>
+                <target>Si l'attribut User est renseigné, l'email doit être null et vice versa</target>
+            </trans-unit>
+
+
+
+            <trans-unit id="user.post.already_registered">
+                <source>user.post.already_registered</source>
+                <target>Vous êtes déjà inscrit avec cette adresse</target>
+            </trans-unit>
+
+            <trans-unit id="user.put.oldpassword_change_email">
+                <source>user.put.oldpassword_change_email</source>
+                <target>Votre mot de passe doit être renseigné pour changer votre adresse email.</target>
+            </trans-unit>
+
+            <trans-unit id="user.put.oldpassword_change_password">
+                <source>user.put.oldpassword_change_password</source>
+                <target>Votre mot de passe actuel doit être renseigné pour changer de mot de passe.</target>
+            </trans-unit>
+
+
+
+
+            <trans-unit id="recall.post.already_sent">
+                <source>recall.post.already_sent</source>
+                <target>Vous avez déjà envoyé un rappel a cette personne aujourd'hui</target>
+            </trans-unit>
+
+            <trans-unit id="recall.post.logic_recall_post">
+                <source>recall.post.logic_recall_post</source>
+                <target>Le rappel ne peut être attaché qu'a une question n'ayant pas encore reçu de reponse</target>
+            </trans-unit>
+
+
+
+            <trans-unit id="filegeneric.post.logic_contentUrl_empty">
+                <source>filegeneric.post.logic_contentUrl_empty</source>
+                <target>Si le type est different de File, contentUrl doit être rempli</target>
+            </trans-unit>
+
+
+            <trans-unit id="copy.post.exist">
+                <source>copy.post.exist</source>
+                <target>Cet Utilisateur est déjà en copie de ce message</target>
+            </trans-unit>
+
+
+
+            <trans-unit id="configuration.post.exist">
+                <source>configuration.post.exist</source>
+                <target>Vous avez déjà ajouté cette clé</target>
+            </trans-unit>
+
+
+             <trans-unit id="company.post.exist">
+                  <source>company.post.exist</source>
+                  <target>User have already company</target>
+             </trans-unit>
+
+
+            <trans-unit id="user.login.account_not_enabled">
+                <source>user.login.account_not_enabled</source>
+                <target>L'utilisateur n'est pas encore activé. Pour l'activer merci de cliquer sur l'email de confirmation reçu.</target>
+            </trans-unit>
+
+
+            <trans-unit id="user.login.old_password_and_new_same">
+                <source>user.login.old_password_and_new_same</source>
+                <target>L'ancien mot de passe et le nouveau sont les mêmes</target>
+            </trans-unit>
+
+            <trans-unit id="user.login.old_password_not_valid">
+               <source>user.login.old_password_not_valid</source>
+               <target>Votre mot de passe actuel n'est pas valide</target>
+            </trans-unit>
+
+            <trans-unit id="user.email.user_email_not_found">
+              <source>user.email.user_email_not_found</source>
+              <target>Il n'y a aucun utilisateur inscrit avec cette adresse email</target>
+            </trans-unit>
+
+            <trans-unit id="user.resetpwd.already_requested_pwd">
+              <source>user.resetpwd.already_requested_pwd</source>
+              <target>Vous avez déjà demandé à recevoir un email de confirmation. Merci de réessayer plus tard.</target>
+            </trans-unit>
+
+            <trans-unit id="user.activation.already_activated">
+              <source>user.activation.already_activated</source>
+              <target>L'utilisateur est déjà activé</target>
+            </trans-unit>
+
+            <trans-unit id="user.confirmation.user_token_not_found">
+              <source>user.confirmation.user_token_not_found</source>
+              <target>Le jeton fourni est introuvable</target>
+            </trans-unit>
+
+            <trans-unit id="user.confirmation.user_already_activated">
+              <source>user.confirmation.user_already_activated</source>
+              <target>Votre compte est déjà activé.</target>
+            </trans-unit>
+
+            <trans-unit id="user.resetpwd.token_expired">
+              <source>user.resetpwd.token_expired</source>
+              <target>Le jeton existe mais il a expiré. Vous devez envoyer une nouvelle demande de réinilisation de mot de passe</target>
+            </trans-unit>
+
+            <trans-unit id="user.resetpwd.already_requested">
+               <source>user.resetpwd.already_requested</source>
+               <target>Vous avez déjà demandé à réinitialiser votre mot de passe. Merci de réessayer plus tard.</target>
+            </trans-unit>
+
+        </body>
+    </file>
+</xliff>

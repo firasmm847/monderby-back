@@ -1,0 +1,37 @@
+resources:
+    App\Entity\TransactionJeton:
+        collectionOperations:
+            get:
+                openapi_context:
+                    summary: "Lister les transactions"
+                    description: "Récupérer la liste de tous les transaction"
+                normalization_context:
+                    groups: ["transactionJetonRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["transactionJetonWrite"]
+
+        itemOperations:
+            get:
+                openapi_context:
+                    summary: "Obtenir une transaction"
+                    description: "Obtenir les détails d'une transaction par son ID"
+                normalization_context:
+                    groups: ["transactionJetonRead"]
+
+            put:
+                openapi_context:
+                    summary: "Remplacer une transaction"
+                    description: "Met à jour toutes les informations d'une transaction"
+                validation_groups: ["transactionJetonUpdate"]
+                denormalization_context:
+                    groups: ["transactionJetonWrite", "transactionJetonUpdate"]
+                normalization_context:
+                    groups: ["transactionJetonRead"]
+
+
+            delete:
+                openapi_context:
+                    summary: "Supprimer une transaction"
+                    description: "Supprimer une transaction par son ID"

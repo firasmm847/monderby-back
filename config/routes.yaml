@@ -1,0 +1,33 @@
+api_platform:
+    resource: .
+    type: api_platform
+    prefix: /api
+
+swagger_ui:
+    path: /
+    controller: api_platform.swagger.action.ui
+
+jwt_login:
+    path: /api/pub/login
+
+jwt_password_request:
+    path: /api/pub/forgot-password-request
+
+jwt_password_confirmation:
+    path: /api/pub/reset-password-confirmation
+
+jwt_user_confirmation:
+    path: /api/pub/user-confirmation
+
+jwt_renew_user_confirmation:
+    path: /api/pub/renew-user-confirmation
+
+gesdinet_jwt_refresh_token:
+    path: /api/pub/token/refresh
+    defaults: { _controller: gesdinet.jwtrefreshtoken:refresh }
+    
+api_journal:
+    path: /api/reminderp
+
+api_linkfiles:
+    path: /api/messages/{id}/files

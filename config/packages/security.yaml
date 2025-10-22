@@ -1,0 +1,46 @@
+security:
+    # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
+    enable_authenticator_manager: true
+    encoders:
+        App\Entity\User:
+            algorithm: bcrypt
+    providers:
+        our_db_provider:
+            id: App\Security\UserProvider
+            # entity:
+            #     class: App\Entity\User
+            #     property: email
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        login:
+            pattern:  ^/api/pub/login
+            provider: our_db_provider
+            json_login:
+                check_path:               /api/pub/login
+                username_path:            email
+                password_path:            plainPassword
+                success_handler:          lexik_jwt_authentication.handler.authentication_success
+                failure_handler:          lexik_jwt_authentication.handler.authentication_failure
+                require_previous_session: false
+
+        public:
+            pattern:  ^/api/pub/.*
+            stateless: true
+            #anonymous: true
+
+        api:
+            pattern:   ^/api
+            #anonymous: true
+            stateless: true
+            jwt: ~
+            #guard:
+             #   authenticators:
+              #      - lexik_jwt_authentication.jwt_token_authenticator
+
+    access_control:
+        - { path: ^/api/docs, roles: IS_AUTHENTICATED_ANONYMOUSLY }  # Swagger UI
+        - { path: ^/api/pub/.*, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
