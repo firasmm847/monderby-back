@@ -8,8 +8,7 @@
 /public/bundles/
 /var/
 /vendor/
-###< symfony/framework-bundle ###
-
+###< symfony/framework-bundle ###hh
 ###> lexik/jwt-authentication-bundle ###
 /config/jwt/*.pem
 ###< lexik/jwt-authentication-bundle ###
